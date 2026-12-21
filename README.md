@@ -95,7 +95,7 @@ go run github.com/tinne26/etxt/examples/ebiten/words@latest
 ```
 Alternatively, you can go to https://tinne26.github.io/etxt-examples/ and click on the first example for the web version.
 
-[^2]: You will need Golang >=1.18, and if you have never used Ebitengine before, you may need to [install some dependencies](https://ebitengine.org/en/documents/install.html?os=linux) (typically only on Linux or FreeBSD).
+[^2]: You will need Golang >=1.24, and if you have never used Ebitengine before, you may need to [install some dependencies](https://ebitengine.org/en/documents/install.html?os=linux) (typically only on Linux or FreeBSD).
 
 This is a very simple and self-contained example. If you want to learn more, make sure to take a look at [etxt/examples](https://github.com/tinne26/etxt/tree/v0.0.11/examples)!
 

@@ -1,9 +1,13 @@
 package cache
 
 import (
+	"runtime"
 	"sort"
 	"strconv"
 	"testing"
+	"unsafe"
+
+	"golang.org/x/image/font/sfnt"
 )
 
 // Debug method, e.g.:
@@ -163,4 +167,44 @@ func TestDefaultCache(t *testing.T) {
 	if gotSize != expectSize {
 		t.Fatalf("expected %d, got %d", expectSize, gotSize)
 	}
+}
+
+// ensure that masks are keyed by font ID, so a recycled font address
+// doesn't lead to the old glyph masks
+func TestDefaultCacheFontID(t *testing.T) {
+	cache := NewDefaultCache(1024 * 1024)
+	handler := cache.NewHandler()
+
+	seen := make(map[uintptr]bool)
+	reuses := 0
+	for i := range 200 {
+		font := new(sfnt.Font)
+		addr := uintptr(unsafe.Pointer(font))
+		if seen[addr] {
+			reuses += 1
+		}
+		seen[addr] = true
+
+		// with no rasterizer or size notified, the handler's key
+		// for glyph 9 is also {FontID, 0, 9}
+		key := [3]uint64{FontID(font), 0, 9}
+		if _, found := cache.GetMask(key); found {
+			t.Fatalf("iteration %d: new font found a mask through DefaultCache", i)
+		}
+		handler.NotifyFontChange(font)
+		if _, found := handler.GetMask(9); found {
+			t.Fatalf("iteration %d: new font found a mask through DefaultCacheHandler", i)
+		}
+
+		cache.PassMask(key, nil)
+		if _, found := handler.GetMask(9); !found {
+			t.Fatalf("iteration %d: expected handler to find the mask passed to the cache", i)
+		}
+		runtime.GC()
+	}
+
+	if reuses == 0 {
+		t.Skip("no font address was reused, so the test proved nothing")
+	}
+	t.Logf("%d font addresses reused", reuses)
 }

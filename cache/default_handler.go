@@ -1,7 +1,5 @@
 package cache
 
-import "unsafe"
-
 import "golang.org/x/image/font/sfnt"
 
 import "github.com/tinne26/etxt/fract"
@@ -17,7 +15,7 @@ type DefaultCacheHandler struct {
 
 // Implements [GlyphCacheHandler].NotifyFontChange(...)
 func (self *DefaultCacheHandler) NotifyFontChange(font *sfnt.Font) {
-	self.activeKey[0] = uint64(uintptr(unsafe.Pointer(font)))
+	self.activeKey[0] = FontID(font)
 }
 
 // Implements [GlyphCacheHandler].NotifyRasterizerChange(...)

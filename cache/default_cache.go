@@ -1,7 +1,9 @@
 package cache
 
-import "sync"
-import "sync/atomic"
+import (
+	"sync"
+	"sync/atomic"
+)
 
 // The default etxt cache. It is concurrent-safe (though not optimized
 // or expected to be used under heavily concurrent scenarios), it has
@@ -67,7 +69,8 @@ func (self *DefaultCache) removeRandOldEntry() {
 	self.mutex.Unlock()
 }
 
-// Stores the given mask with the given key.
+// Stores the given mask with the given key. The key's first element
+// is typically the [FontID]() of the mask's font.
 func (self *DefaultCache) PassMask(key [3]uint64, mask GlyphMask) {
 	// create mask cached entry
 	tick := self.toNextAccessTick()
