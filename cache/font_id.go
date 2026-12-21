@@ -32,6 +32,9 @@ func (self *DefaultCache) FontID(font *sfnt.Font) uint64 {
 	self.mutex.Lock()
 	id, found = self.fontIDs[ptr]
 	if !found {
+		if self.fontIDs == nil { // zero value DefaultCache
+			self.fontIDs = make(map[weak.Pointer[sfnt.Font]]uint64, 4)
+		}
 		self.lastFontID += 1
 		id = self.lastFontID
 		self.fontIDs[ptr] = id

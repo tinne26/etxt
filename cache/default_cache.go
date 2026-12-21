@@ -37,7 +37,6 @@ func NewDefaultCache(capacityInBytes int) *DefaultCache {
 	} // likely a dev mistake
 	return &DefaultCache{
 		cachedMasks: make(map[[3]uint64]*cachedMaskEntry, 128),
-		fontIDs:     make(map[weak.Pointer[sfnt.Font]]uint64, 4),
 		capacity:    uint64(capacityInBytes),
 	}
 }
