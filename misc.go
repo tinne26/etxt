@@ -94,30 +94,6 @@ func (self Direction) String() string {
 
 // --- misc helpers ---
 
-// can replace with max() when minimum version reaches go1.21
-func maxInt(a, b int) int {
-	if a >= b {
-		return a
-	}
-	return b
-}
-
 func runeToUnicodeCode(r rune) string {
 	return "\\u" + strconv.FormatInt(int64(r), 16)
-}
-
-// binarySearchFunc returns the position of target within the sorted
-// slice, or the position where it would be inserted, and whether it
-// was found.
-func binarySearchFunc[E any, T any](list []E, target T, cmp func(*E, T) int) (int, bool) {
-	minIndex, maxIndex := 0, len(list)
-	for minIndex < maxIndex {
-		midIndex := (minIndex + maxIndex) >> 1 // ignore int overflow
-		if cmp(&list[midIndex], target) < 0 {
-			minIndex = midIndex + 1
-		} else {
-			maxIndex = midIndex
-		}
-	}
-	return minIndex, minIndex < len(list) && cmp(&list[minIndex], target) == 0
 }

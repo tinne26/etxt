@@ -16,23 +16,12 @@ var _ Rasterizer = (*SharperRasterizer)(nil)
 // mostly as a proof of concept.
 type SharperRasterizer struct{ DefaultRasterizer }
 
-func max2(a, b uint8) uint8 {
-	if a >= b {
-		return a
-	}
-	return b
-}
-
-func max3(a, b, c uint8) uint8 {
-	return max2(max2(a, b), c)
-}
-
 func stemPick(center, sideA, sideB uint8) uint8 {
 	if sideA == 0 {
-		return max2(center, sideB)
+		return max(center, sideB)
 	}
 	if sideB == 0 {
-		return max2(center, sideA)
+		return max(center, sideA)
 	}
 	return center
 }
@@ -41,7 +30,7 @@ func cornerPick(a, b uint8) uint8 {
 	if a == 0 && b == 0 {
 		return 255
 	}
-	return max2(a, b)
+	return max(a, b)
 }
 
 // Satisfies the [Rasterizer] interface.
@@ -61,8 +50,8 @@ func (self *SharperRasterizer) sharpen(mask *image.Alpha) {
 	height := bounds.Dy()
 
 	var i int = 0
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			value := mask.Pix[i]
 			if value == 0 || value == 255 {
 				i += 1
@@ -111,17 +100,17 @@ func (self *SharperRasterizer) sharpen(mask *image.Alpha) {
 				// ok, this should only be done if a solid interior exists
 				if up >= 128 {
 					if left >= 128 && mask.Pix[i-width-1] >= 128 {
-						mask.Pix[i] = max3(value, up, left)
+						mask.Pix[i] = max(value, up, left)
 					} else if right >= 128 && mask.Pix[i-width+1] >= 128 {
-						mask.Pix[i] = max3(value, up, right)
+						mask.Pix[i] = max(value, up, right)
 					}
 				} else if left >= 128 {
 					if down >= 128 && mask.Pix[i+width-1] >= 128 {
-						mask.Pix[i] = max3(value, left, down)
+						mask.Pix[i] = max(value, left, down)
 					}
 				} else if right >= 128 {
 					if down >= 128 && mask.Pix[i+width+1] >= 128 {
-						mask.Pix[i] = max3(value, right, down)
+						mask.Pix[i] = max(value, right, down)
 					}
 				}
 			}
@@ -130,7 +119,7 @@ func (self *SharperRasterizer) sharpen(mask *image.Alpha) {
 		}
 	}
 
-	for i := 0; i < len(mask.Pix); i++ {
+	for i := range mask.Pix {
 		if mask.Pix[i] < 128 {
 			mask.Pix[i] = 0
 		} else {

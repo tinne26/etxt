@@ -113,7 +113,7 @@ func (self *Library) ParseFromPath(path string) (string, error) {
 
 // The equivalent of [Library.ParseFromPath]() for raw font bytes.
 // The bytes must not be modified while the font is in use. When in
-// doubt, pass a copy (e.g. ParseFromBytes(append([]byte(nil), data))).
+// doubt, pass a copy (e.g. ParseFromBytes(bytes.Clone(data))).
 func (self *Library) ParseFromBytes(fontBytes []byte) (string, error) {
 	font, name, err := ParseFromBytes(fontBytes)
 	if err != nil {

@@ -113,7 +113,7 @@ func (self *RendererUtils) RestoreState() bool {
 //   - Passing zero whenever you want to ensure that the
 //     states stack is completely empty.
 func (self *RendererUtils) AssertMaxStoredStates(n int) {
-	stored := maxInt(len(self.states)-1, 0) // zero value renderers have no states yet
+	stored := max(len(self.states)-1, 0) // zero value renderers have no states yet
 	if stored > n {
 		assertMax := strconv.Itoa(n)
 		actualMax := strconv.Itoa(stored)

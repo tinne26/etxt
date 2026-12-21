@@ -141,7 +141,7 @@ func (self *Renderer) fractMeasureLTR(text string) fract.Rect {
 		if lastRune == -1 {
 			break
 		}
-		lineBreakNth = maxInt(1, lineBreakNth+1)
+		lineBreakNth = max(1, lineBreakNth+1)
 		self.activatePrimaryFont() // for line metrics
 		height = (height + self.getOpLineAdvance(lineBreakNth)).QuantizeUp(vertQuant)
 	}
@@ -176,7 +176,7 @@ func (self *Renderer) fractMeasureRTL(text string) fract.Rect {
 		if lastRune == -1 {
 			break
 		}
-		lineBreakNth = maxInt(1, lineBreakNth+1)
+		lineBreakNth = max(1, lineBreakNth+1)
 		self.activatePrimaryFont() // for line metrics
 		height = (height + self.getOpLineAdvance(lineBreakNth)).QuantizeUp(vertQuant)
 	}
@@ -211,7 +211,7 @@ func (self *Renderer) fractMeasureWrapLTR(text string, widthLimit fract.Unit) fr
 		if lastRune == -1 {
 			break
 		}
-		lineBreakNth = maxInt(1, lineBreakNth+1)
+		lineBreakNth = max(1, lineBreakNth+1)
 		self.activatePrimaryFont() // for line metrics
 		height = (height + self.getOpLineAdvance(lineBreakNth)).QuantizeUp(vertQuant)
 	}
@@ -247,7 +247,7 @@ func (self *Renderer) fractMeasureWrapRTL(text string, widthLimit fract.Unit) fr
 		if lastRune == -1 {
 			break
 		}
-		lineBreakNth = maxInt(1, lineBreakNth+1)
+		lineBreakNth = max(1, lineBreakNth+1)
 		self.activatePrimaryFont() // for line metrics
 		height = (height + self.getOpLineAdvance(lineBreakNth)).QuantizeUp(vertQuant)
 	}

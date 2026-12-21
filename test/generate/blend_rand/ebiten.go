@@ -31,8 +31,8 @@ func (self *Game) Update() error {
 	mask := ebiten.NewImage(1, 1)
 	mask.Set(0, 0, color.RGBA{255, 255, 255, 255})
 	rng := rand.New(rand.NewSource(3707))
-	for y := 0; y < 8; y++ {
-		for x := 0; x < 8; x++ {
+	for y := range 8 {
+		for x := range 8 {
 			a := rng.Intn(256)
 			r, g, b := rng.Intn(a+1), rng.Intn(a+1), rng.Intn(a+1)
 			rngColor := color.RGBA{uint8(r), uint8(g), uint8(b), uint8(a)}

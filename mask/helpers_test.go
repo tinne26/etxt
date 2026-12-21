@@ -58,7 +58,7 @@ func randomSegments(rng *rand.Rand, lines, w, h int) sfnt.Segments {
 	startX, startY := makeXY()
 	segments := make([]sfnt.Segment, 0, lines+1)
 	segments = moveTo(segments, startX, startY)
-	for i := 0; i < lines; i++ {
+	for range lines {
 		x, y := makeXY()
 		switch rng.Intn(3) {
 		case 0: // LineTo

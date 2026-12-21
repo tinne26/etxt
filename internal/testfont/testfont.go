@@ -9,7 +9,7 @@ import (
 	"io/fs"
 	"math/rand"
 	"os"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -166,8 +166,8 @@ func load(fsys fs.FS, path string) ([]Font, error) {
 		names[name] = true
 		fonts = append(fonts, Font{font, name, file})
 	}
-	sort.Slice(fonts, func(i, j int) bool {
-		return fonts[i].Name < fonts[j].Name
+	slices.SortFunc(fonts, func(a, b Font) int {
+		return strings.Compare(a.Name, b.Name)
 	})
 
 	if seed, found := os.LookupEnv("ETXT_TEST_SEED"); found {
@@ -194,7 +194,7 @@ func pick(fonts []Font, filters []Filter) ([]Font, bool) {
 		if !filters[0].matches(font.Font) {
 			continue
 		}
-		others := append(append([]Font{}, fonts[:i]...), fonts[i+1:]...)
+		others := slices.Concat(fonts[:i], fonts[i+1:])
 		if rest, found := pick(others, filters[1:]); found {
 			return append([]Font{font}, rest...), true
 		}

@@ -1,6 +1,8 @@
 package etxt
 
 import (
+	"slices"
+
 	"github.com/tinne26/etxt/fract"
 	"github.com/tinne26/etxt/mask"
 	"golang.org/x/image/font/sfnt"
@@ -109,8 +111,7 @@ var (
 // the given fonts, in order. If none of them has it, the handler returns the
 // notdef glyph.
 func OnMissFallback(fonts ...*sfnt.Font) func(*sfnt.Font, *sfnt.Buffer, rune) (*sfnt.Font, sfnt.GlyphIndex) {
-	fallbacks := make([]*sfnt.Font, len(fonts))
-	copy(fallbacks, fonts)
+	fallbacks := slices.Clone(fonts)
 	return func(font *sfnt.Font, buffer *sfnt.Buffer, codePoint rune) (*sfnt.Font, sfnt.GlyphIndex) {
 		for _, fallback := range fallbacks {
 			if fallback == font {

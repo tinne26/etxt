@@ -17,10 +17,10 @@ var ErrNotFound = errors.New("font property not found or empty")
 // makes calls to FontProperty() fast in 99% use-cases for a reasonably small
 // price. Only limitation? Panic recovers can leave it locked as being used.
 var sfntBuffer *sfnt.Buffer
-var usingSfntBuffer uint32 = 0
+var usingSfntBuffer atomic.Bool
 
 func getSfntBuffer() *sfnt.Buffer {
-	if !atomic.CompareAndSwapUint32(&usingSfntBuffer, 0, 1) {
+	if !usingSfntBuffer.CompareAndSwap(false, true) {
 		return nil
 	}
 	if sfntBuffer == nil {
@@ -31,7 +31,7 @@ func getSfntBuffer() *sfnt.Buffer {
 
 func releaseSfntBuffer(buffer *sfnt.Buffer) {
 	if buffer != nil {
-		atomic.StoreUint32(&usingSfntBuffer, 0)
+		usingSfntBuffer.Store(false)
 	}
 }
 

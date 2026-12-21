@@ -2,6 +2,7 @@ package etxt
 
 import (
 	"math/rand"
+	"slices"
 	"testing"
 	"time"
 
@@ -36,7 +37,7 @@ func TestFeedVsDraw(t *testing.T) {
 
 		drawn = drawn[:0]
 		renderer.Draw(nil, text, x, y)
-		want := append([]drawnGlyph(nil), drawn...)
+		want := slices.Clone(drawn)
 
 		drawn = drawn[:0]
 		feed := NewFeed(renderer).At(x, y)

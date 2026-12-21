@@ -81,7 +81,7 @@ func (self *DefaultCache) PassMask(key [3]uint64, mask GlyphMask) {
 	} // awkward
 
 	// see if we have enough space to add (without concurrent checking)
-	for attempt := 0; attempt < 5; attempt++ {
+	for range 5 {
 		if self.hasRoomForMask(maskSize) {
 			break
 		}

@@ -500,7 +500,7 @@ func NewRng() *mrand.Rand {
 
 func TestAbs(t *testing.T) {
 	rng := NewRng()
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		value := Unit(rng.Intn(64*8) - 64*4)
 		if value.Abs() < 0 {
 			t.Fatalf("negative abs() value for %d", value)
@@ -519,7 +519,7 @@ func TestMulRng(t *testing.T) {
 		}
 		return -x
 	}
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		valueA := Unit(rng.Intn(64*8) - 64*4)
 		valueB := Unit(rng.Intn(64*8) - 64*4)
 
@@ -553,7 +553,7 @@ func TestMulUpRng(t *testing.T) {
 		}
 		return -x
 	}
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		valueA := Unit(rng.Intn(64*8) - 64*4)
 		valueB := Unit(rng.Intn(64*8) - 64*4)
 
@@ -603,7 +603,7 @@ func TestMulDownRng(t *testing.T) {
 		}
 		return -x
 	}
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		valueA := Unit(rng.Intn(64*8) - 64*4)
 		valueB := Unit(rng.Intn(64*8) - 64*4)
 
@@ -654,7 +654,7 @@ func TestDivRng(t *testing.T) {
 		}
 		return -x
 	}
-	for i := 0; i < 9999; i++ {
+	for i := range 9999 {
 		valueA := Unit(rng.Intn(64*8) - 64*4)
 		valueB := Unit(rng.Intn(64*8) - 64*4)
 		if valueB == 0 {
@@ -740,7 +740,7 @@ func TestRescaleRng(t *testing.T) {
 		}
 		return -x
 	}
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		value := Unit(rng.Intn(64*32) - 64*16)
 		fromScale := Unit(rng.Intn(64*32) - 64*16)
 		toScale := Unit(rng.Intn(64*16) - 64*8)
@@ -879,7 +879,7 @@ func TestQuantizeDown(t *testing.T) {
 
 func TestFractShift(t *testing.T) {
 	rng := NewRng()
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		value := Unit(rng.Intn(64*64) - 64*32)
 		shift := value.FractShift()
 		if value.Floor()+shift != value {
@@ -900,7 +900,7 @@ func TestFloatError(t *testing.T) {
 	totalDistF32 := 0.0
 
 	rng := NewRng()
-	for i := 0; i < 9999; i++ {
+	for range 9999 {
 		f64 := rng.Float64()*factor - factor/2 + rng.Float64()
 		value := FromFloat64(f64)
 		reF64 := value.ToFloat64()

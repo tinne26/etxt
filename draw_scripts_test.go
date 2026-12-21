@@ -3,8 +3,9 @@
 package etxt
 
 import (
+	"cmp"
 	"image"
-	"sort"
+	"slices"
 	"testing"
 	"unicode"
 
@@ -111,11 +112,11 @@ func visualLines(drawn []drawnGlyph, direction Direction) [][]drawnGlyph {
 		lines[len(lines)-1] = append(lines[len(lines)-1], glyph)
 	}
 	for _, line := range lines {
-		sort.Slice(line, func(i, j int) bool {
+		slices.SortFunc(line, func(a, b drawnGlyph) int {
 			if direction == RightToLeft {
-				return line[i].origin.X > line[j].origin.X
+				return cmp.Compare(b.origin.X, a.origin.X)
 			}
-			return line[i].origin.X < line[j].origin.X
+			return cmp.Compare(a.origin.X, b.origin.X)
 		})
 	}
 	return lines

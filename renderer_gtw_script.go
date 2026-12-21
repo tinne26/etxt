@@ -1,6 +1,7 @@
 package etxt
 
 import (
+	"slices"
 	"strings"
 	"sync"
 	"unicode"
@@ -107,9 +108,7 @@ func (self *Renderer) scriptSetFont(script *unicode.RangeTable, font *sfnt.Font)
 		}
 		scriptFonts := self.scriptFontsForWrite()
 		if font == nil { // remove case
-			copy(scriptFonts[i:], scriptFonts[i+1:])
-			scriptFonts[len(scriptFonts)-1] = scriptFont{}
-			state.scriptFonts = scriptFonts[:len(scriptFonts)-1]
+			state.scriptFonts = slices.Delete(scriptFonts, i, i+1)
 		} else { // replace case
 			scriptFonts[i].font = font
 		}
@@ -128,12 +127,10 @@ func (self *Renderer) scriptSetFont(script *unicode.RangeTable, font *sfnt.Font)
 	if font == nil {
 		return // nothing to remove, but validating first makes invalid scripts always panic
 	}
-	i, _ := binarySearchFunc(state.scriptFonts, name, func(scriptFont *scriptFont, name string) int {
+	i, _ := slices.BinarySearchFunc(state.scriptFonts, name, func(scriptFont scriptFont, name string) int {
 		return strings.Compare(scriptFont.name, name)
 	})
-	scriptFonts := append(self.scriptFontsForWrite(), scriptFont{})
-	copy(scriptFonts[i+1:], scriptFonts[i:])
-	scriptFonts[i] = scriptFont{name, script, font}
+	scriptFonts := slices.Insert(self.scriptFontsForWrite(), i, scriptFont{name, script, font})
 	state.scriptFonts = scriptFonts
 	state.scriptFontsBuffer = scriptFonts // append may have moved it to a larger array
 }

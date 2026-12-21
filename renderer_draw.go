@@ -96,7 +96,7 @@ func (self *Renderer) fractDraw(target Target, text string, x, y fract.Unit) {
 	// 	var iSkip int
 	// 	for i, codePoint := range text {
 	// 		if codePoint == '\n' {
-	// 			lineBreakNth = maxInt(1, lineBreakNth+1)
+	// 			lineBreakNth = max(1, lineBreakNth+1)
 	// 			lineBreakNth += 1
 	// 			y += self.getOpLineAdvance(lineBreakNth)
 	// 			y = y.QuantizeUp(vertQuant)

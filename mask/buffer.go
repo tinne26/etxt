@@ -47,10 +47,10 @@ func (self *buffer) AccumulateUint8(buffer []uint8) {
 	}
 
 	index := 0
-	for y := 0; y < self.Height; y++ {
+	for range self.Height {
 		accumulator := float64(0)
 		accUint8 := uint8(0)
-		for x := 0; x < self.Width; x++ {
+		for range self.Width {
 			value := self.Values[index]
 			if value != 0 { // small optimization
 				accumulator += value

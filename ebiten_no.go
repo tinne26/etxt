@@ -94,9 +94,9 @@ func (self *Renderer) defaultDrawFunc(target Target, origin fract.Point, mask Gl
 					alpha = 0
 				}
 				return color.RGBA64{
-					R: min32As16(cr, alpha),
-					G: min32As16(cg, alpha),
-					B: min32As16(cb, alpha),
+					R: uint16(min(cr, alpha)),
+					G: uint16(min(cg, alpha)),
+					B: uint16(min(cb, alpha)),
 					A: uint16(alpha),
 				}
 			})
@@ -157,11 +157,8 @@ func (self *Renderer) defaultDrawFunc(target Target, origin fract.Point, mask Gl
 
 				// hue contribution is proportional to alpha.
 				// if both alphas are equal, hue contributions are 50/50
-				ta := ca + na // alpha sum (total)
-				ma := ca      // max alpha
-				if na > ca {
-					ma = na
-				}
+				ta := ca + na                            // alpha sum (total)
+				ma := max(ca, na)                        // max alpha
 				r := (((nr + cr) >> 1) * ma) / (ta >> 1) // shifts prevent overflows
 				g := (((ng + cg) >> 1) * ma) / (ta >> 1)
 				b := (((nb + cb) >> 1) * ma) / (ta >> 1)
@@ -192,8 +189,8 @@ func (self *Renderer) mixImageInto(src GlyphMask, target draw.Image, srcRect, ta
 	r, g, b, a := directColor.RGBA()
 	bilinear := self.bilinearOffsetX != 0 || self.bilinearOffsetY != 0
 
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			// get mask alpha applied to our main drawing color
 			var level uint8
 			if bilinear {
@@ -252,13 +249,6 @@ func uint32subFloor16(a, b uint32) uint16 {
 		return 0
 	}
 	return uint16(a - b)
-}
-
-func min32As16(a, b uint32) uint16 {
-	if a <= b {
-		return uint16(a)
-	}
-	return uint16(b)
 }
 
 // ---- color blending functions ----

@@ -27,7 +27,7 @@ func TestEdgeVsDefaultRasterizerTriangle(t *testing.T) {
 	edgeRasterizer.SetCurveThreshold(0.1)
 	edgeRasterizer.SetMaxCurveSplits(8)
 	maxDiff := float64(0)
-	for n := 0; n < 256; n++ {
+	for n := range 256 {
 		// create random segments
 		segments := randomTriangle(rng, canvasWidth, canvasHeight)
 		bounds := segments.Bounds()
@@ -75,7 +75,7 @@ func TestEdgeVsDefaultRasterizerQuad(t *testing.T) {
 	edgeRasterizer.SetCurveThreshold(0.1)
 	edgeRasterizer.SetMaxCurveSplits(8)
 	maxDiff := float64(0)
-	for n := 0; n < 256; n++ {
+	for n := range 256 {
 		// create random segments
 		segments := randomQuad(rng, canvasWidth, canvasHeight)
 		bounds := segments.Bounds()
@@ -138,7 +138,7 @@ func TestEdgeVsDefaultRasterizer(t *testing.T) {
 	edgeRasterizer.SetCurveThreshold(0.1)
 	edgeRasterizer.SetMaxCurveSplits(8)
 	maxDiff := float64(0)
-	for n := 0; n < 32; n++ {
+	for n := range 32 {
 		// create random segments
 		segments := randomSegments(rng, 16, canvasWidth, canvasHeight)
 
@@ -181,7 +181,7 @@ func TestFauxVsDefaultRasterizer(t *testing.T) {
 
 	defaultRasterizer := &DefaultRasterizer{}
 	fauxRasterizer := &FauxRasterizer{}
-	for n := 0; n < 32; n++ {
+	for n := range 32 {
 		// create random segments
 		segments := randomSegments(rng, 16, canvasWidth, canvasHeight)
 
@@ -271,7 +271,7 @@ func masksAvgDiff(t *testing.T, a, b *image.Alpha) (int, float64) {
 	}
 
 	totalDiff := 0
-	for i := 0; i < len(a.Pix); i++ {
+	for i := range a.Pix {
 		valueA := a.Pix[i]
 		valueB := b.Pix[i]
 		if valueA == valueB {

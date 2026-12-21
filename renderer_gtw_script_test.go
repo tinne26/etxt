@@ -473,7 +473,7 @@ func BenchmarkScriptFontsMeasure(b *testing.B) {
 	}
 	for _, c := range cases {
 		text := c.line
-		for i := 0; i < 7; i++ {
+		for range 7 {
 			text += "\n" + c.line
 		}
 		runes := len([]rune(text))
@@ -489,8 +489,8 @@ func BenchmarkScriptFontsMeasure(b *testing.B) {
 				renderer.Script().SetFont(unicode.Han, han)
 			}
 			b.Run(name, func(b *testing.B) {
-				for i := 0; i < b.N; i++ {
-					_ = renderer.Measure(text)
+				for b.Loop() {
+					renderer.Measure(text)
 				}
 				b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N*runes), "ns/rune")
 			})

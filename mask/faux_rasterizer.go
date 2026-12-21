@@ -369,7 +369,7 @@ func (self *FauxRasterizer) extraWidthRowFall(row []uint8, index int, peakAlpha 
 
 	peakAlphaIndex := index - 1
 	realPeakAlpha := row[peakAlphaIndex]
-	for n := uint16(0); n < whole; n++ {
+	for n := range whole {
 		currAlpha := row[index]
 		if currAlpha >= peakAlpha {
 			row[peakAlphaIndex] = peakAlpha

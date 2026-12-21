@@ -24,7 +24,7 @@ func (self *SharpRasterizer) Rasterize(outline sfnt.Segments, origin fract.Point
 	if err != nil {
 		return mask, err
 	}
-	for i := 0; i < len(mask.Pix); i++ {
+	for i := range mask.Pix {
 		// we use 128 as the threshold, but if you want another value,
 		// just copy paste the extremely short code and set your own
 		// or make it customizable

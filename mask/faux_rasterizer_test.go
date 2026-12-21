@@ -36,7 +36,7 @@ func TestFloat32UnitRangeStability(t *testing.T) {
 
 func TestFloat32UnitRangeStabilityRng(t *testing.T) {
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	for i := 0; i < 4096; i++ {
+	for range 4096 {
 		fp32 := float32(rng.Float64()*2 - 1.0)
 		if fp32 == 0 {
 			continue

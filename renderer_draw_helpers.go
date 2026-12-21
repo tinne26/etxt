@@ -41,7 +41,7 @@ type drawInternalValues struct {
 }
 
 func (self *drawInternalValues) increaseLineBreakNth() {
-	self.lineBreakNth = maxInt(1, self.lineBreakNth+1)
+	self.lineBreakNth = max(1, self.lineBreakNth+1)
 }
 
 func (self *drawInternalValues) updateLineChangeFromWrapMeasure(runeCount int, lastRune rune) {
@@ -139,7 +139,7 @@ func (self *Renderer) drawGlyphRTL(target Target, position fract.Point, currGlyp
 }
 
 func (self *Renderer) helperDrawLineLTR(target Target, position fract.Point, iv drawInternalValues, iterator ltrStringIterator, text string, runeCount int) (fract.Point, drawInternalValues, ltrStringIterator) {
-	for i := 0; i < runeCount; i++ {
+	for range runeCount {
 		codePoint := iterator.Next(text)
 		position, iv = self.drawRuneLTR(target, position, iterator.prevRuneStart, codePoint, iv)
 	}
@@ -147,7 +147,7 @@ func (self *Renderer) helperDrawLineLTR(target Target, position fract.Point, iv 
 }
 
 func (self *Renderer) helperDrawLineReverseLTR(target Target, position fract.Point, iv drawInternalValues, iterator ltrStringIterator, text string, runeCount int) (fract.Point, drawInternalValues, ltrStringIterator) {
-	for i := 0; i < runeCount; i++ {
+	for range runeCount {
 		codePoint := iterator.Next(text)
 		position, iv = self.drawRuneRTL(target, position, iterator.prevRuneStart, codePoint, iv)
 	}

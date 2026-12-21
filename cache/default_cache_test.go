@@ -38,7 +38,7 @@ func (self *DefaultCache) getKeysAsDebugStr() string {
 
 func TestDefaultCache(t *testing.T) {
 	masks := make([]GlyphMask, 10)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		masks[i] = newEmptyGlyphMask(10, 10)
 	}
 	refSize := GlyphMaskByteSize(masks[0])
