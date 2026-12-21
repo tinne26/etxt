@@ -1,7 +1,12 @@
 package cache
 
-import "sync"
-import "sync/atomic"
+import (
+	"sync"
+	"sync/atomic"
+	"weak"
+
+	"golang.org/x/image/font/sfnt"
+)
 
 // The default etxt cache. It is concurrent-safe (though not optimized
 // or expected to be used under heavily concurrent scenarios), it has
@@ -13,6 +18,10 @@ type DefaultCache struct {
 	currentSize uint64
 	peakSize    uint64 // (max ever size)
 	accessTick  uint64 // (see toNextAccessTick() for overflow details)
+
+	// ids by font, see FontID()
+	fontIDs    map[weak.Pointer[sfnt.Font]]uint64
+	lastFontID uint64
 }
 
 // Creates a new cache bounded by the given capacity. Negative
@@ -28,6 +37,7 @@ func NewDefaultCache(capacityInBytes int) *DefaultCache {
 	} // likely a dev mistake
 	return &DefaultCache{
 		cachedMasks: make(map[[3]uint64]*cachedMaskEntry, 128),
+		fontIDs:     make(map[weak.Pointer[sfnt.Font]]uint64, 4),
 		capacity:    uint64(capacityInBytes),
 	}
 }
@@ -67,7 +77,8 @@ func (self *DefaultCache) removeRandOldEntry() {
 	self.mutex.Unlock()
 }
 
-// Stores the given mask with the given key.
+// Stores the given mask with the given key. The key's first element
+// is typically the [DefaultCache.FontID]() of the mask's font.
 func (self *DefaultCache) PassMask(key [3]uint64, mask GlyphMask) {
 	// create mask cached entry
 	tick := self.toNextAccessTick()
