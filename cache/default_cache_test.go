@@ -187,7 +187,7 @@ func TestDefaultCacheFontID(t *testing.T) {
 
 		// with no rasterizer or size notified, the handler's key
 		// for glyph 9 is also {FontID, 0, 9}
-		key := [3]uint64{cache.FontID(font), 0, 9}
+		key := [3]uint64{FontID(font), 0, 9}
 		if _, found := cache.GetMask(key); found {
 			t.Fatalf("iteration %d: new font found a mask through DefaultCache", i)
 		}

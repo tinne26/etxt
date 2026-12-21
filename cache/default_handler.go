@@ -15,7 +15,7 @@ type DefaultCacheHandler struct {
 
 // Implements [GlyphCacheHandler].NotifyFontChange(...)
 func (self *DefaultCacheHandler) NotifyFontChange(font *sfnt.Font) {
-	self.activeKey[0] = self.cache.FontID(font)
+	self.activeKey[0] = FontID(font)
 }
 
 // Implements [GlyphCacheHandler].NotifyRasterizerChange(...)
