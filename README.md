@@ -1,5 +1,5 @@
 # etxt
-[![Go Reference](https://pkg.go.dev/badge/github.com/tinne26/etxt@v0.0.11.svg)](https://pkg.go.dev/github.com/tinne26/etxt@v0.0.11)
+[![Go Reference](https://pkg.go.dev/badge/github.com/tinne26/etxt@v0.0.12.svg)](https://pkg.go.dev/github.com/tinne26/etxt@v0.0.12)
 
 **etxt** is a package for [vectorial](docs/panorama.md)[^1] text rendering in Golang designed to be used with [**Ebitengine**](https://github.com/hajimehoshi/ebiten), the 2D game engine made by [Hajime Hoshi](https://github.com/hajimehoshi).
 
