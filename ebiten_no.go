@@ -89,10 +89,7 @@ func (self *Renderer) defaultDrawFunc(target Target, origin fract.Point, mask Gl
 				}
 				cr, cg, cb, ca := curr.RGBA()
 
-				alpha := ca - na
-				if alpha < 0 {
-					alpha = 0
-				}
+				alpha := ca - min(ca, na)
 				return color.RGBA64{
 					R: uint16(min(cr, alpha)),
 					G: uint16(min(cg, alpha)),
