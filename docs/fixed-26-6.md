@@ -14,34 +14,35 @@ Since font outlines are scalable, sometimes we need to work with coordinates tha
 
 ## In which situations do we need fixed precision numbers?
 - After drawing a glyph, the amount of space we need to advance to prepare for drawing the next glyph may leave us at a fractional pixel coordinate.
-- From the previous point, if you are not quantizing fractional coordinates, you may have to start drawing text at a fractional pixel position. That's why `DrawFract()` exists and why `Traverse*` functions use `fixed.Int26_6` values.
+- From the previous point, if you are not quantizing fractional coordinates, you may have to start drawing text at a fractional pixel position. That's why [`RendererFract.Draw()`](https://pkg.go.dev/github.com/tinne26/etxt@v0.0.11#RendererFract.Draw) exists and takes `fract.Unit` coordinates.
 - Glyph rasterizers need to be able to deal with fractional pixel positions.
 
 ## Practical advice for operating with fixed precision numbers
 There are two key packages to be aware of when dealing with fixed precision numbers:
 - The Golang package where they are defined, [x/image/math/fixed](https://pkg.go.dev/golang.org/x/image/math/fixed).
-- The [etxt/efixed](https://pkg.go.dev/github.com/tinne26/etxt/efixed) subpackage, which contains a few additional helpful functions.
+- The [etxt/fract](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11) subpackage, which defines the [`fract.Unit`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit) type used by **etxt**. It has the same representation as `fixed.Int26_6` and adds many conversion and rounding methods.
 
 Most of the time, to operate with fixed precision numbers you only need to do one of the following:
-- Use the right rounding function, like [`Ceil()`](https://pkg.go.dev/golang.org/x/image/math/fixed#Int26_6.Ceil), [`Floor()`](https://pkg.go.dev/golang.org/x/image/math/fixed#Int26_6.Floor) and [`efixed.ToIntHalfUp()`](https://pkg.go.dev/github.com/tinne26/etxt/efixed#ToIntHalfUp) and its variants.
+- Use the right rounding method, like [`ToIntCeil()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit.ToIntCeil), [`ToIntFloor()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit.ToIntFloor) and [`ToIntHalfUp()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit.ToIntHalfUp) and its variants.
 - Convert from/to integer coordinates:
-	- To convert from `int` to `fixed.Int26_6` you can use [`efixed.FromInt()`](https://pkg.go.dev/github.com/tinne26/etxt/efixed#FromInt).
-	- To convert from `fixed.Int26_6` to `int`, you generally round  the `fixed.Int26_6` variable itself with [`Ceil()`](https://pkg.go.dev/golang.org/x/image/math/fixed#Int26_6.Ceil).
+	- To convert from `int` to `fract.Unit` you can use [`fract.FromInt()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#FromInt).
+	- To convert from `fract.Unit` to `int`, you generally use [`ToIntCeil()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit.ToIntCeil).
 - Convert from/to actual `float64` coordinates:
-	- To convert from `float64` to `fixed.Int26_6` you use [`efixed.FromFloat64()`](https://pkg.go.dev/github.com/tinne26/etxt/efixed#FromFloat64) and its variants.
-	- To convert from `fixed.Int26_6` to `float64` you use [`efixed.ToFloat64()`](https://pkg.go.dev/github.com/tinne26/etxt/efixed#ToFloat64).
+	- To convert from `float64` to `fract.Unit` you use [`fract.FromFloat64()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#FromFloat64) and its variants.
+	- To convert from `fract.Unit` to `float64` you use [`ToFloat64()`](https://pkg.go.dev/github.com/tinne26/etxt/fract@v0.0.11#Unit.ToFloat64).
+- Convert from/to `fixed.Int26_6`, which is what [sfnt](https://pkg.go.dev/golang.org/x/image/font/sfnt) uses: since both types have the same representation, a plain type conversion like `fract.Unit(value)` or `fixed.Int26_6(unit)` is enough.
 
 Quick sample snippet:
 ```Golang
 // convert from int to fixed26.6
 myInt := 100
-fixedValue := fract.FromInt(myInt) // == fixed.Int26_6(myInt << 6)
+fixedValue := fract.FromInt(myInt) // == fract.Unit(myInt << 6)
 
 // add 0.5 to the fixed value
 fixedValue += 32 // 64 would add "1", so 32 is half that, 0.5
 
 // convert to float64 and display
 floatValue  := fixedValue.ToFloat64() // == float64(fixedValue)/64.0
-fmt.Printf("value = %f\n", floatValue) // prints "value = 100.50000"
+fmt.Printf("value = %f\n", floatValue) // prints "value = 100.500000"
 ```
 
