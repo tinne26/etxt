@@ -2,7 +2,7 @@ module github.com/tinne26/etxt/examples/gtxt/each_font
 
 go 1.24
 
-require github.com/tinne26/etxt v0.0.11
+require github.com/tinne26/etxt v0.0.12
 
 require (
 	github.com/ebitengine/purego v0.3.0 // indirect

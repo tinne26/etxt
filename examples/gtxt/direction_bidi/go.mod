@@ -3,7 +3,7 @@ module github.com/tinne26/etxt/examples/gtxt/direction_bidi
 go 1.24
 
 require (
-	github.com/tinne26/etxt v0.0.11
+	github.com/tinne26/etxt v0.0.12
 	golang.org/x/text v0.11.0
 )
 
