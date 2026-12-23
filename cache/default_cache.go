@@ -125,15 +125,6 @@ func (self *DefaultCache) CurrentSize() int {
 	return int(self.currentSize.Load())
 }
 
-func (self *DefaultCache) remainingCapacity() uint64 {
-	currSize := self.currentSize.Load()
-	capacity := self.capacity.Load()
-	if currSize >= capacity {
-		return 0
-	}
-	return capacity - currSize
-}
-
 // Returns an approximation of the maximum amount of bytes that
 // the cache has been filled with throughout its life.
 //

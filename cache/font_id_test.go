@@ -33,7 +33,6 @@ func TestFontIDCleanup(t *testing.T) {
 	dropped := new(sfnt.Font)
 	FontID(dropped)
 	ptr := weak.Make(dropped)
-	dropped = nil
 
 	// cleanups run in their own goroutine at some point after a GC
 	isKnown := func() bool {

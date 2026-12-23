@@ -196,11 +196,12 @@ func (self *Renderer) mixImageInto(src GlyphMask, target draw.Image, srcRect, ta
 				level = src.AlphaAt(srcOffX+x, srcOffY+y).A
 			}
 			var newColor color.Color
-			if level == 0 {
+			switch level {
+			case 0:
 				newColor = color.RGBA{0, 0, 0, 0}
-			} else if level == 255 {
+			case 255:
 				newColor = directColor
-			} else {
+			default:
 				newColor = rescaledAlpha(r, g, b, a, level)
 			}
 
