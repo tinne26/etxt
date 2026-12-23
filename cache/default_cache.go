@@ -11,10 +11,10 @@ import (
 type DefaultCache struct {
 	cachedMasks map[[3]uint64]*cachedMaskEntry
 	mutex       sync.RWMutex
-	capacity    uint64
-	currentSize uint64
-	peakSize    uint64 // (max ever size)
-	accessTick  uint64 // (see toNextAccessTick() for overflow details)
+	capacity    atomic.Uint64
+	currentSize atomic.Uint64
+	peakSize    atomic.Uint64 // (max ever size)
+	accessTick  atomic.Uint64 // (see toNextAccessTick() for overflow details)
 }
 
 // Creates a new cache bounded by the given capacity. Negative
@@ -28,10 +28,9 @@ func NewDefaultCache(capacityInBytes int) *DefaultCache {
 	if capacityInBytes < 0 {
 		panic("capacityInBytes < 0")
 	} // likely a dev mistake
-	return &DefaultCache{
-		cachedMasks: make(map[[3]uint64]*cachedMaskEntry, 128),
-		capacity:    uint64(capacityInBytes),
-	}
+	cache := &DefaultCache{cachedMasks: make(map[[3]uint64]*cachedMaskEntry, 128)}
+	cache.capacity.Store(uint64(capacityInBytes))
+	return cache
 }
 
 func (self *DefaultCache) removeRandOldEntry() {
@@ -64,7 +63,7 @@ func (self *DefaultCache) removeRandOldEntry() {
 	if stillExists {
 		delete(self.cachedMasks, oldestEntryKey)
 		maskSize := uint64(cachedMaskEntry.ByteSize())
-		atomic.AddUint64(&self.currentSize, ^(maskSize - 1))
+		self.currentSize.Add(^(maskSize - 1))
 	}
 	self.mutex.Unlock()
 }
@@ -76,7 +75,7 @@ func (self *DefaultCache) PassMask(key [3]uint64, mask GlyphMask) {
 	tick := self.toNextAccessTick()
 	maskEntry := newCachedMaskEntry(mask, tick)
 	maskSize := uint64(maskEntry.ByteSize())
-	if maskSize > atomic.LoadUint64(&self.capacity) {
+	if maskSize > self.capacity.Load() {
 		return
 	} // awkward
 
@@ -94,41 +93,41 @@ func (self *DefaultCache) PassMask(key [3]uint64, mask GlyphMask) {
 	if maskAlreadyExists {
 		delete(self.cachedMasks, key)
 		preMaskSize := uint64(preMask.ByteSize())
-		atomic.AddUint64(&self.currentSize, ^(preMaskSize - 1))
+		self.currentSize.Add(^(preMaskSize - 1))
 	}
 	if self.hasRoomForMask(maskSize) {
 		self.cachedMasks[key] = maskEntry
-		newSize := atomic.AddUint64(&self.currentSize, maskSize)
-		if atomic.LoadUint64(&self.peakSize) < newSize {
-			atomic.StoreUint64(&self.peakSize, newSize)
+		newSize := self.currentSize.Add(maskSize)
+		if self.peakSize.Load() < newSize {
+			self.peakSize.Store(newSize)
 		}
 	}
 	self.mutex.Unlock()
 }
 
 func (self *DefaultCache) hasRoomForMask(maskSize uint64) bool {
-	capacity := atomic.LoadUint64(&self.capacity)
+	capacity := self.capacity.Load()
 	if capacity < maskSize {
 		return false
 	}
-	size := atomic.LoadUint64(&self.currentSize)
+	size := self.currentSize.Load()
 	return size <= capacity-maskSize
 }
 
 // Returns the capacity of the cache, in bytes.
 func (self *DefaultCache) Capacity() int {
-	return int(atomic.LoadUint64(&self.capacity))
+	return int(self.capacity.Load())
 }
 
 // Returns an approximation of the number of bytes taken
 // by the glyph masks currently stored in the cache.
 func (self *DefaultCache) CurrentSize() int {
-	return int(atomic.LoadUint64(&self.currentSize))
+	return int(self.currentSize.Load())
 }
 
 func (self *DefaultCache) remainingCapacity() uint64 {
-	currSize := atomic.LoadUint64(&self.currentSize)
-	capacity := atomic.LoadUint64(&self.capacity)
+	currSize := self.currentSize.Load()
+	capacity := self.capacity.Load()
 	if currSize >= capacity {
 		return 0
 	}
@@ -141,7 +140,7 @@ func (self *DefaultCache) remainingCapacity() uint64 {
 // This method can be useful to determine the actual usage of a cache
 // within your application and set its capacity to a reasonable value.
 func (self *DefaultCache) PeakSize() int {
-	return int(atomic.LoadUint64(&self.peakSize))
+	return int(self.peakSize.Load())
 }
 
 // Returns the number of cached masks currently in the cache.
@@ -177,7 +176,7 @@ func (self *DefaultCache) sneakyGetMask(key [3]uint64) (GlyphMask, bool) {
 }
 
 func (self *DefaultCache) toNextAccessTick() uint64 {
-	tick := atomic.AddUint64(&self.accessTick, 1)
+	tick := self.accessTick.Add(1)
 	if tick == 0 {
 		// human error is much more likely than the event itself,
 		// so panicking makes more sense than a fallback (which

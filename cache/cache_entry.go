@@ -6,27 +6,25 @@ import "sync/atomic"
 // much the entry is being used.
 type cachedMaskEntry struct {
 	Mask       GlyphMask // Read-only.
-	lastAccess uint64
+	lastAccess atomic.Uint64
 	byteSize   uint32 // Read-only.
 }
 
 func (self *cachedMaskEntry) UpdateAccess(accessTick uint64) {
-	atomic.StoreUint64(&self.lastAccess, accessTick)
+	self.lastAccess.Store(accessTick)
 }
 
 func (self *cachedMaskEntry) LastAccess() uint64 {
-	return atomic.LoadUint64(&self.lastAccess)
+	return self.lastAccess.Load()
 }
 
 func (self *cachedMaskEntry) ByteSize() uint32 {
-	return atomic.LoadUint32(&self.byteSize)
+	return self.byteSize
 }
 
 // Creates a new cached mask entry for the given GlyphMask.
 func newCachedMaskEntry(mask GlyphMask, accessTick uint64) *cachedMaskEntry {
-	return &cachedMaskEntry{
-		Mask:       mask,
-		lastAccess: accessTick,
-		byteSize:   GlyphMaskByteSize(mask),
-	}
+	entry := &cachedMaskEntry{Mask: mask, byteSize: GlyphMaskByteSize(mask)}
+	entry.lastAccess.Store(accessTick)
+	return entry
 }
