@@ -49,12 +49,12 @@ func main() {
 	// create target image and fill it with a white to black gradient
 	width := renderer.Measure(Text).IntWidth() + 24
 	outImage := image.NewRGBA(image.Rect(0, 0, width, 64))
-	for y := 0; y < 64; y++ {
+	for y := range 64 {
 		lvl := 255 - uint8(y*8)
 		if y >= 32 {
 			lvl = 255 - lvl
 		}
-		for x := 0; x < width; x++ {
+		for x := range width {
 			outImage.Set(x, y, color.RGBA{lvl, lvl, lvl, 255})
 		}
 	}

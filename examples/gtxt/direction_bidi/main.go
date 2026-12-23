@@ -84,7 +84,7 @@ func main() {
 		log.Fatal(err)
 	}
 	totalLength := 0
-	for i := 0; i < ordering.NumRuns(); i++ {
+	for i := range ordering.NumRuns() {
 		run := ordering.Run(i)
 		str := run.String()
 		dir := etxt.Direction(run.Direction())
@@ -101,7 +101,7 @@ func main() {
 	sideMargin := 16                                                    // margin for each side
 	width := totalLength + sideMargin*2
 	outImage := image.NewRGBA(image.Rect(0, 0, width, lineHeight))
-	for i := 0; i < width*lineHeight*4; i++ {
+	for i := range outImage.Pix {
 		outImage.Pix[i] = 255
 	}
 
@@ -116,7 +116,7 @@ func main() {
 	}
 
 	// draw each ordering run
-	for i := 0; i < ordering.NumRuns(); i++ {
+	for i := range ordering.NumRuns() {
 		run := ordering.Run(i)
 		dir := etxt.Direction(run.Direction())
 		renderer.SetDirection(dir)

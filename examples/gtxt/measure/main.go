@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/tinne26/etxt"
 	"github.com/tinne26/etxt/font"
@@ -69,10 +68,9 @@ func main() {
 	renderer.SetColor(color.RGBA{0, 0, 0, 255}) // black
 
 	// generate the random sentences
-	rand.Seed(time.Now().UnixNano())
 	sentences := make([]string, 2+rand.Intn(6))
 	fmt.Printf("Generating %d sentences...\n", len(sentences))
-	for i := 0; i < len(sentences); i++ {
+	for i := range sentences {
 		sentence := who[rand.Intn(len(who))] + " "
 		sentence += what[rand.Intn(len(what))] + " "
 		sentence += how[rand.Intn(len(how))]
@@ -86,7 +84,7 @@ func main() {
 
 	// create target image and fill it with white
 	outImage := image.NewRGBA(image.Rect(0, 0, w, h))
-	for i := 0; i < w*h*4; i++ {
+	for i := range outImage.Pix {
 		outImage.Pix[i] = 255
 	}
 

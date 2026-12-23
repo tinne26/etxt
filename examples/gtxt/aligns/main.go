@@ -103,15 +103,15 @@ func makeFancyOutImage() (*image.RGBA, [4]image.Point) {
 	outImage := image.NewRGBA(image.Rect(0, 0, totalWidth, totalHeight))
 
 	// paint background
-	for y := 0; y < totalHeight; y++ {
-		for x := 0; x < totalWidth; x++ {
+	for y := range totalHeight {
+		for x := range totalWidth {
 			outImage.Set(x, y, backColor)
 		}
 	}
 
 	// paint rects
-	for y := 0; y < rectHeight; y++ {
-		for x := 0; x < rectWidth; x++ {
+	for y := range rectHeight {
+		for x := range rectWidth {
 			// we draw the four rects at once (not ideal for memory accesses)
 			outImage.Set(x+padding, y+padding, rectColor)
 			outImage.Set(x+padding*2+rectWidth, y+padding, rectColor)
@@ -122,7 +122,7 @@ func makeFancyOutImage() (*image.RGBA, [4]image.Point) {
 	}
 
 	// paint guide lines
-	for x := 0; x < rectWidth; x++ { // horizontal guide lines
+	for x := range rectWidth { // horizontal guide lines
 		y := padding + rectHeight/2
 		outImage.Set(x+padding, y, guideColor)
 		outImage.Set(x+padding*2+rectWidth, y, guideColor)
@@ -130,7 +130,7 @@ func makeFancyOutImage() (*image.RGBA, [4]image.Point) {
 		outImage.Set(x+padding, yBottom, guideColor)
 		outImage.Set(x+padding*2+rectWidth, yBottom, guideColor)
 	}
-	for y := 0; y < rectHeight; y++ { // vertical guide lines
+	for y := range rectHeight { // vertical guide lines
 		outImage.Set(padding+rectWidth/2, y+padding, guideColor)
 		outImage.Set(padding+rectWidth/2, y+padding*2+rectHeight, guideColor)
 		xRight := rectWidth/2 + padding*2 + rectWidth

@@ -10,7 +10,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 
 	"github.com/tinne26/etxt"
 	"github.com/tinne26/etxt/font"
@@ -74,12 +74,12 @@ func main() {
 
 	// create a target image and fill it with white
 	outImage := image.NewRGBA(image.Rect(0, 0, width, height))
-	for i := 0; i < width*height*4; i++ {
+	for i := range outImage.Pix {
 		outImage.Pix[i] = 255
 	}
 
 	// draw each font name in order
-	sort.Strings(names)
+	slices.Sort(names)
 	y := 6
 	for _, name := range names {
 		renderer.SetFont(fontLib.GetFont(name)) // select the proper font

@@ -47,7 +47,7 @@ func main() {
 	w := renderer.Measure(TextSample+" [unquantized]").IntWidth() + 24
 	h := lineHeight*2 + lineHeight/4
 	outImage := image.NewRGBA(image.Rect(0, 0, w, h))
-	for i := 0; i < w*h*4; i++ {
+	for i := range outImage.Pix {
 		outImage.Pix[i] = 255
 	}
 

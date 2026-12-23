@@ -133,7 +133,7 @@ func (self *Game) Draw(canvas *ebiten.Image) {
 	var index int = self.glyphIndex
 	linesDrawn := 0
 	for index < self.numGlyphs {
-		for i := 0; i < self.glyphsPerLine; i++ {
+		for range self.glyphsPerLine {
 			// get glyph advance, determine baseline drawing point, draw mask
 			glyphIndex := sfnt.GlyphIndex(index)
 			glyphAdvance := sizer.GlyphAdvance(font, buffer, size, glyphIndex)

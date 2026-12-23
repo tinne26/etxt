@@ -119,12 +119,9 @@ func main() {
 	var minKern, maxKern fixed.Int26_6
 	var minKernSet bool
 	kernPairs := 0
-	kernEvalCount := sfntFont.NumGlyphs()
-	if kernEvalCount > 1000 {
-		kernEvalCount = 1000
-	}
-	for i := 0; i < kernEvalCount; i++ {
-		for j := 0; j < kernEvalCount; j++ {
+	kernEvalCount := min(sfntFont.NumGlyphs(), 1000)
+	for i := range kernEvalCount {
+		for j := range kernEvalCount {
 			kern, err := sfntFont.Kern(&buffer, sfnt.GlyphIndex(i), sfnt.GlyphIndex(j), unitSize, NoHinting)
 			if err != nil {
 				if err == sfnt.ErrNotFound {
@@ -170,7 +167,7 @@ func main() {
 	var badLeft, badRight, badTop, badBottom fixed.Int26_6
 	var badLeftIndex, badRightIndex, badTopIndex, badBottomIndex uint16
 	numGlyphs := uint16(sfntFont.NumGlyphs())
-	for i := uint16(0); i < numGlyphs; i++ {
+	for i := range numGlyphs {
 		contours, err = sfntFont.LoadGlyph(&buffer, sfnt.GlyphIndex(i), unitSize, nil)
 		if err != nil {
 			if err == sfnt.ErrColoredGlyph {

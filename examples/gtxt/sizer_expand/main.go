@@ -53,7 +53,7 @@ func main() {
 	}
 
 	// set target and draw each line expanding more and more
-	for i := 0; i < 6; i++ {
+	for i := range 6 {
 		padSizer.SetPadding(fract.FromInt(i * 12))
 		renderer.Draw(outImage, "pyramid", 300, (i+1)*32)
 

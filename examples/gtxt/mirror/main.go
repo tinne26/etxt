@@ -136,8 +136,8 @@ func customMirroredDraw(target *image.RGBA, mask etxt.GlyphMask, origin fract.Po
 	destOffY := destRect.Max.Y // (using max for vertical inversion)
 
 	// iterate the rects and draw!
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			// get mask alpha level
 			level := mask.AlphaAt(srcOffX+x, srcOffY+y).A
 			if level == 0 {

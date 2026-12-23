@@ -46,7 +46,7 @@ func main() {
 
 	// create target image and fill it with white
 	outImage := image.NewRGBA(image.Rect(0, 0, OutImgWidth, OutImgHeight))
-	for i := 0; i < OutImgWidth*OutImgHeight*4; i++ {
+	for i := range outImage.Pix {
 		outImage.Pix[i] = 255
 	}
 

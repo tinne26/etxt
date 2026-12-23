@@ -8,7 +8,6 @@ import (
 	"math"
 	"math/rand"
 	"os"
-	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
@@ -92,7 +91,7 @@ func (self *Game) ensureBackLinesContent() {
 	}
 
 	// expand or collapse to the correct number of runes per line
-	for i := 0; i < len(self.backLines); i++ {
+	for i := range self.backLines {
 		if len(self.backLines[i]) == numChars {
 			continue
 		}
@@ -234,9 +233,6 @@ func (self *Game) drawGlitchRect(rect image.Rectangle) {
 }
 
 func main() {
-	// seed rng (unnecessary on go1.20 and later)
-	rand.Seed(time.Now().UnixNano())
-
 	// get font path
 	if len(os.Args) != 2 {
 		msg := "Usage: expects one argument with the path to the font to be used\n"

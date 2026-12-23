@@ -108,8 +108,8 @@ func drawAsPattern(target *image.RGBA, mask etxt.GlyphMask, origin fract.Point) 
 	destOffY := destRect.Min.Y
 
 	// iterate the rects and draw!
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			// pattern filtering, edit and make your own!
 			// e.g:
 			// >> (x + y) % 2 == 0
