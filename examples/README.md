@@ -4,7 +4,7 @@ This folder contains two subfolders:
 - `gtxt` is the basic examples folder. The code uses the generic **etxt** version (`-tags gtxt`), but the techniques showcased have general applicability. This folder contains many simple examples that will help you get started with etxt.
 - `ebiten` contains examples on how to use **etxt** with Ebitengine. These tend to be more advanced than `gtxt` examples, but the end results are also more inspiring. If you want to see what etxt is capable of, this is the place.
 
-As long as you have Golang installed (>=go1.18), you can run the examples directly without any previous step. Almost all the programs expect one argument with a path to the font to use[^1]:
+As long as you have Golang installed (>=go1.24), you can run the examples directly without any previous step. Almost all the programs expect one argument with a path to the font to use[^1]:
 ```
 go run -tags gtxt github.com/tinne26/etxt/examples/gtxt/sizer_expand@latest path/to/your_font.ttf
 ```

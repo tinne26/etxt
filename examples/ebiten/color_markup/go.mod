@@ -1,6 +1,6 @@
 module github.com/tinne26/etxt/examples/ebiten/color_markup
 
-go 1.18
+go 1.24
 
 require (
 	github.com/hajimehoshi/ebiten/v2 v2.5.0

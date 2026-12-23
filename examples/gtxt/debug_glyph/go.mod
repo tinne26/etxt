@@ -1,6 +1,6 @@
 module github.com/tinne26/etxt/examples/gtxt/debug_glyph
 
-go 1.18
+go 1.24
 
 require (
 	github.com/tinne26/etxt v0.0.11
