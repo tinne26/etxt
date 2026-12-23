@@ -47,10 +47,14 @@ func (self *Game) Update() error {
 		if i%32 == 0 {
 			contents = append(contents, '\n', '\t', '\t')
 		} else if i%4 == 0 {
-			contents = append(contents, '/', '*', '*', '/', ' ')
+			contents = append(contents, " /**/, "...)
+		} else {
+			contents = append(contents, ',', ' ')
 		}
 		contents = append(contents, []byte(strconv.Itoa(int(value)))...)
-		contents = append(contents, ',', ' ')
+		if i%32 == 31 {
+			contents = append(contents, ',')
+		}
 	}
 	contents = append(contents, []byte("\n\t}\n}\n")...)
 
